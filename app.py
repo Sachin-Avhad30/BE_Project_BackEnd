@@ -74,7 +74,7 @@ def process_fundus_image(image, original_image):
 
     # Step 10: Detect Hemorrhages and Draw Bounding Boxes
     labeled_img = label(filtered_img)
-    detection_img = original_image.copy()  # Use the original image for bounding boxes
+    detection_img = original_image.copy()  
     hemorrhage_count = 0
 
     for prop in regionprops(labeled_img):
@@ -84,9 +84,9 @@ def process_fundus_image(image, original_image):
         if compactness > 1 and eccentricity < 0.9:
             hemorrhage_count += 1
             minr, minc, maxr, maxc = prop.bbox
-            cv2.rectangle(detection_img, (minc, minr), (maxc, maxr), (255, 255, 0), 2) 
+            cv2.rectangle(original_image, (minc, minr), (maxc, maxr), (255, 255, 0), 2) 
 
-    steps.append({"step": "Final Detection", "image": encode_image(detection_img)})
+    steps.append({"step": "Final Detection", "image": encode_image(original_image)})
 
     return steps, hemorrhage_count
 
@@ -103,4 +103,5 @@ def process_image():
     return jsonify({"steps": processed_steps, "hemorrhage_count": hemorrhage_count})
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=10000)
+    app.run(debug=True, port=5000)
+    # app.run(debug=True, host="0.0.0.0", port=10000)
